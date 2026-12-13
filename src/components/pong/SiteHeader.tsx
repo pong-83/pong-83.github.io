@@ -3,23 +3,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { PALETTES, PALETTE_STORAGE_KEY as STORAGE_KEY, type PaletteId } from '@/config/pong'
+import { REROLL_EVENT } from '@/config/pong'
 import { Star } from './Star'
 
 const TAPS_FOR_EGG = 5 // 별 로고를 2초 안에 5번 연타하면 이스터에그
 const TAP_WINDOW_MS = 2000
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const CONFETTI = Array.from({ length: 18 }, (_, i) => i)
-
-function readPalette(): number {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    const i = PALETTES.findIndex((p) => p.id === saved)
-    return i < 0 ? 0 : i
-  } catch {
-    return 0
-  }
-}
 
 interface SiteHeaderProps {
   name: string
@@ -36,10 +26,6 @@ export function SiteHeader({ name, slugs }: SiteHeaderProps) {
   const lastY = useRef(0)
   const [egg, setEgg] = useState(false)
   const taps = useRef<number[]>([])
-
-  useEffect(() => {
-    setSpins(readPalette())
-  }, [])
 
   useEffect(() => {
     const onScroll = () => {
@@ -66,15 +52,9 @@ export function SiteHeader({ name, slugs }: SiteHeaderProps) {
   }, [])
 
   const nextPalette = () => {
-    const next = spins + 1
-    const id: PaletteId = PALETTES[next % PALETTES.length].id
-    document.documentElement.dataset.palette = id
-    try {
-      window.localStorage.setItem(STORAGE_KEY, id)
-    } catch {
-      // 저장이 막힌 브라우저에서는 이번 방문 동안만 유지
-    }
-    setSpins(next)
+    // 색은 이제 방문할 때마다 랜덤이라, 별은 색·배경을 다음 조합으로 넘겨요
+    window.dispatchEvent(new CustomEvent(REROLL_EVENT))
+    setSpins(spins + 1)
     const now = Date.now()
     taps.current = [...taps.current.filter((t) => now - t < TAP_WINDOW_MS), now]
     if (taps.current.length >= TAPS_FOR_EGG && !egg) {
@@ -96,7 +76,7 @@ export function SiteHeader({ name, slugs }: SiteHeaderProps) {
     <>
     <header className={`pg-wrap pg-hdr${scrolled ? ' is-scrolled' : ''}${hidden ? ' is-hidden' : ''}`}>
       <nav className="pg-nav" aria-label="메인 메뉴">
-        <button type="button" className="pg-logo" aria-label="별을 눌러 컬러 바꾸기" onClick={nextPalette}>
+        <button type="button" className="pg-logo" aria-label="별을 눌러 색과 배경 바꾸기" onClick={nextPalette}>
           <Star size={20} style={{ transform: `rotate(${spins * 60}deg)` }} />
         </button>
         <Link href="/#posts" className="pg-ul">POSTS</Link>

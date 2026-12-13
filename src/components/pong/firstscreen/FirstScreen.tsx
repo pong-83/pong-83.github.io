@@ -5,6 +5,7 @@ import Link from 'next/link'
 import type { PostListItem } from '@/services/notion/types'
 import { COLORS_FS, startBackground } from './engine'
 import { COLOR_KEY, FROM_HOME_KEY } from './MobilePostNav'
+import { REROLL_EVENT } from '@/config/pong'
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const WIDE = '(min-width: 1024px)'
@@ -114,6 +115,20 @@ export function FirstScreen({ posts, heading, sub, bio, links, now, folders, fil
     } catch {}
   }, [])
   const color = COLORS_FS[pick?.ci ?? 0]
+  // 머리말의 별을 누르면 색 3개 × 배경 2개를 차례로 넘겨요
+  useEffect(() => {
+    const onReroll = () =>
+      setPick((p) => {
+        const k = ((p ? p.ci * 2 + p.vi : 0) + 1) % (COLORS_FS.length * 2)
+        const n = { ci: Math.floor(k / 2), vi: k % 2 }
+        try {
+          sessionStorage.setItem(COLOR_KEY, String(n.ci))
+        } catch {}
+        return n
+      })
+    window.addEventListener(REROLL_EVENT, onReroll)
+    return () => window.removeEventListener(REROLL_EVENT, onReroll)
+  }, [])
 
   const rootRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)

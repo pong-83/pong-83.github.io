@@ -25,11 +25,14 @@ export const STAR_POINTS =
 
 export const PALETTE_STORAGE_KEY = 'pong-palette'
 
+/** 별을 누르면 첫 화면의 색·배경이 다음 조합으로 바뀌어요 */
+export const REROLL_EVENT = 'pong:reroll'
+
 /** 다크 모드 선택을 저장하는 키 (light, dark, 없으면 기기 설정을 따름) */
 export const THEME_STORAGE_KEY = 'pong-theme'
 
 /** 첫 화면이 그려지기 전에 저장된 컬러와 다크 모드를 적용하는 스크립트 */
-export const PALETTE_BOOT_SCRIPT = `try{var d=document.documentElement,p=localStorage.getItem('${PALETTE_STORAGE_KEY}');if(p)d.dataset.palette=p;var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.classList.add(t)}catch(e){}`
+export const PALETTE_BOOT_SCRIPT = `try{var d=document.documentElement;localStorage.removeItem('${PALETTE_STORAGE_KEY}');var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.classList.add(t)}catch(e){}`
 
 /** 홈에서 ABOUT을 다시 누를 때 프로필 위치를 맞추라고 알리는 이벤트 */
 export const ABOUT_EVENT = 'pong:about'
