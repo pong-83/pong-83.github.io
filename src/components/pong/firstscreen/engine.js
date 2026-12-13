@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 // 첫 화면 배경: 색 3개 × 배경 2개 중 하나를 그려요. 마우스(폰은 탭·스크롤)에만 살짝 반응해요.
-// 디자인 공간 1440×900 기준으로 그리고, 화면 크기에 맞춰 줄여요. 폰에서는 오른쪽 위 영역만 잘라 위쪽에 깔아요.
+// 디자인 공간 1440×900 기준으로 그리고, 화면 크기에 맞춰 줄여요. 1440보다 넓은 화면에서는 글 영역과 같은 가운데 1440 안에 그려요. 폰에서는 오른쪽 위 영역만 잘라 위쪽에 깔아요.
 export const COLORS_FS = [{k:'pink',name:'딸기 우유',c1:'#FFB8D9',ink:'#FF7DB8',bgs:['column','orbit']},{k:'sage',name:'세이지 크림',c1:'#CFE8CF',ink:'#86C990',bgs:['ascii','galaxy']},{k:'soda',name:'소다 크림',c1:'#B5E6FF',ink:'#62C1F5',bgs:['contour','cluster']}];
 
 export function startBackground(canvas, host, opts) {
@@ -163,7 +163,7 @@ V.ascii.draw=function(){this.f='';const ink=C().ink,cp=COPY[copyKey],ALT={P:'p',
 // ---------- loop ----------
 const C = ()=>COLORS[ci];
 let cur=null,t0=performance.now(),lt=t0,raf=0;
-function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;if(W<1024){S=W/770;OX=-675*S;OY=-20*S;H=Math.round(840*S);host.style.setProperty('--hh',H+'px')}else{S=Math.min(H/900,W/1440);OX=W-1440*S;OY=Math.max(0,(H-900*S)/2)}cv.width=W*DPR;cv.height=H*DPR;CT=W<1024?cv.getBoundingClientRect().top+scrollY:0;HL=HL||OffscreenCanvasOr(1,1);HL.width=cv.width;HL.height=cv.height;HX=HL.getContext('2d');PAT=halftonePattern(C().ink)}
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;if(W<1024){S=W/770;OX=-675*S;OY=-20*S;H=Math.round(840*S);host.style.setProperty('--hh',H+'px')}else{const FW=Math.min(W,1440),FL=(W-FW)/2;S=Math.min(H/900,FW/1440);OX=FL+FW-1440*S;OY=Math.max(0,(H-900*S)/2)}cv.width=W*DPR;cv.height=H*DPR;CT=W<1024?cv.getBoundingClientRect().top+scrollY:0;HL=HL||OffscreenCanvasOr(1,1);HL.width=cv.width;HL.height=cv.height;HX=HL.getContext('2d');PAT=halftonePattern(C().ink)}
 function apply(){const c=C();PAT=halftonePattern(c.ink);cur=V[c.bgs[vi]];rnd=mulberry(7);cur.init()}
 function drawRip(now){for(let k=RIP.length-1;k>=0;k--){const r=RIP[k],a=(now-r.t)/1100;if(a>=1){RIP.splice(k,1);continue}
   ctx.save();ctx.strokeStyle=C().ink;ctx.lineCap='round';for(let j=0;j<3;j++){const q=a-j*.12;if(q<=0)continue;const R=20+q*260;ctx.globalAlpha=(1-q)*(1-q)*.9;ctx.lineWidth=3.2-j*.7;ctx.setLineDash([.1,9+j*3]);ctx.beginPath();ctx.arc(r.x,r.y,R,0,6.2832);ctx.stroke()}ctx.restore()}}
