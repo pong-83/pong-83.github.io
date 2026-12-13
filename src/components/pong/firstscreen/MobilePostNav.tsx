@@ -13,7 +13,7 @@ export const COLOR_KEY = 'pong-fs-ci'
 const SLIDE_KEY = 'pong-slide'
 
 /** 홈에서 고른 색을 글 페이지에도 이어 써요 (없으면 첫 번째 색) */
-function useFsColor() {
+export function useFsColor() {
   useEffect(() => {
     let ci = 0
     try {
