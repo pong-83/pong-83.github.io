@@ -7,11 +7,11 @@ import { getAboutPageMemo, getSiteConfigMemo } from '@/lib/request-memo'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Icon } from '@/lib/icons'
 import { createAboutMetadata, createJsonLd } from '@/lib/seo'
-import { addIdsToHeadings } from '@/lib/toc'
+import { splitPostIntoSections } from '@/lib/sections'
+import { AboutBook, type AboutChapter } from '@/components/pong/about/AboutBook'
 import { ImageZoomModal } from '@/components/ImageZoomModal'
 import { KatexRenderer } from '@/components/KatexRenderer'
 import CodeHighlight from '@/components/CodeHighlight'
-import { FoldToggles } from '@/components/pong/FoldToggles'
 import type { Metadata } from 'next'
 
 export const revalidate = 600 // ISR 10분
@@ -51,8 +51,12 @@ export default async function AboutPage() {
       )
     }
 
-    // HTML에 제목 ID 추가 (목차 기능 지원)
-    const contentWithIds = addIdsToHeadings(aboutPage.html)
+    // 노션의 큰 제목(제목1, 제목2)마다 한 장씩 나눠요. 첫 제목 앞의 글은 첫 장이 돼요.
+    const split = splitPostIntoSections(aboutPage.content, aboutPage.html)
+    const chapters: AboutChapter[] = [
+      ...(split.introHtml.trim() ? [{ title: aboutPage.title || '안녕하세요', html: split.introHtml }] : []),
+      ...split.sections.map((s) => ({ title: s.title, html: s.html })),
+    ]
 
     // Person Schema JSON-LD 생성
     const personJsonLd = createJsonLd({
@@ -71,18 +75,8 @@ export default async function AboutPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
 
-        <article className="pg-wrap pg-post-head" style={{ paddingBottom: 96 }}>
-          <h1>{aboutPage.title}</h1>
-          {/* Notion 콘텐츠 렌더링 */}
-          <div
-            className="pg-body pg-article"
-            style={{ borderTop: 0, marginTop: 24 }}
-            dangerouslySetInnerHTML={{ __html: contentWithIds }}
-          />
-        </article>
-
-        {/* 접힌 종이를 닫을 때도 한 줄씩 접혀요 */}
-        <FoldToggles />
+        <h1 className="sr-only">{aboutPage.title}</h1>
+        <AboutBook chapters={chapters} />
 
         {/* 이미지 확대 모달 */}
         <ImageZoomModal />
