@@ -14,7 +14,7 @@
 .fs-root.reading .fs-bg { --dr: 0px; opacity: 0; transition: --dr 1.2s cubic-bezier(.4, 0, .4, 1), opacity .3s 1.1s; }
 .fs-root.fs-away .fs-bg { opacity: 0; }
 
-.fs-wrap { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 96px; }
+.fs-wrap { position: relative; z-index: 1; padding-top: 64px; padding-bottom: 96px; }
 /* 넓은 화면: 첫 화면이 창 높이를 다 채워서 꼬리말이 중간에 뜨지 않게 */
 @media (min-width: 1024px) { .fs-wrap { min-height: calc(100vh - 76px); box-sizing: border-box; } }
 .fs-intro { max-width: 560px; scroll-margin-top: 32px; }
