@@ -7,7 +7,7 @@ import { getAboutPageMemo, getSiteConfigMemo } from '@/lib/request-memo'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Icon } from '@/lib/icons'
 import { createAboutMetadata, createJsonLd } from '@/lib/seo'
-import { splitPostIntoSections } from '@/lib/sections'
+import { splitAboutIntoChapters } from '@/lib/sections'
 import { AboutBook, type AboutChapter } from '@/components/pong/about/AboutBook'
 import { ImageZoomModal } from '@/components/ImageZoomModal'
 import { KatexRenderer } from '@/components/KatexRenderer'
@@ -51,12 +51,8 @@ export default async function AboutPage() {
       )
     }
 
-    // 노션의 큰 제목(제목1, 제목2)마다 한 장씩 나눠요. 첫 제목 앞의 글은 첫 장이 돼요.
-    const split = splitPostIntoSections(aboutPage.content, aboutPage.html)
-    const chapters: AboutChapter[] = [
-      ...(split.introHtml.trim() ? [{ title: aboutPage.title || '안녕하세요', html: split.introHtml }] : []),
-      ...split.sections.map((s) => ({ title: s.title, html: s.html })),
-    ]
+    // 노션 토글마다 한 장씩 (토글이 없으면 큰 제목마다)
+    const chapters: AboutChapter[] = splitAboutIntoChapters(aboutPage.content, aboutPage.title || '안녕하세요', aboutPage.html)
 
     // Person Schema JSON-LD 생성
     const personJsonLd = createJsonLd({
