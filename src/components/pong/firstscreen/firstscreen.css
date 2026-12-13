@@ -81,7 +81,7 @@
 /* 인용: 글 페이지의 큰 세리프 대신 카드에 맞는 크기와 색 막대 */
 .fs-reader .fs-body blockquote { font-family: var(--pg-sans); font-size: 17px; line-height: 1.6; padding: 2px 0 2px 16px !important; margin: 4px 0 !important; border-left: 3px solid var(--c1) !important; }
 /* 그림: 너무 커지지 않게 */
-.fs-reader .fs-body figure img, .fs-reader .fs-body > img { max-width: 100%; max-height: 380px; width: auto; height: auto; object-fit: contain; cursor: default; }
+.fs-reader .fs-body figure img, .fs-reader .fs-body > img { max-width: 100%; max-height: 320px; width: auto; height: auto; object-fit: contain; cursor: default; }
 .fs-reader .fs-body figcaption { font-size: 12.5px; }
 /* 영상: 16:9 */
 .fs-reader .fs-body .video-container { position: relative; aspect-ratio: 16 / 9; height: auto !important; padding: 0 !important; border-radius: 12px; overflow: hidden; background: #111; }
@@ -89,6 +89,7 @@
 /* 코드·표·수식: 카드 폭을 넘으면 그 안에서만 옆으로 밀려요 */
 .fs-reader .fs-body pre { font-size: 13px !important; padding: 16px 18px !important; overflow-x: auto; }
 .fs-reader .fs-body table { display: block; max-width: 100%; overflow-x: auto; font-size: 13.5px; }
+.fs-reader .fs-body th, .fs-reader .fs-body td { min-width: 84px; word-break: keep-all; vertical-align: top; }
 .fs-reader .fs-body .katex-equation { padding: 14px 16px !important; max-width: 100% !important; font-family: var(--pg-mono, monospace); font-size: 14px; background: var(--pg-soft) !important; border: 0 !important; }
 .fs-reader .fs-body .katex-display { font-size: inherit !important; }
 /* 단 나누기: 카드에서는 위아래로 쌓아요 */
