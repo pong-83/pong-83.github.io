@@ -183,6 +183,14 @@ export function FirstScreen({ posts, heading, sub, bio, links, now, folders, fil
     setOpen(null)
     engine.current?.setReading(false)
   }, [])
+  // 카드를 연 채로 창을 좁히면 카드를 닫아요 (좁은 화면엔 카드가 없어서 배경만 사라져 보여요)
+  useEffect(() => {
+    if (!open) return
+    const mq = window.matchMedia(WIDE)
+    const onChange = () => !mq.matches && close()
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [open, close])
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()

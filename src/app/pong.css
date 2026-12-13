@@ -313,7 +313,10 @@ html.dark .pg-egg-run::after { background: rgba(255,255,255,.14); }
 .pg-cal-empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -40%); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 28px; background: var(--pg-paper); border-radius: 10px; box-shadow: 0 1px 2px rgba(17,17,17,.12), 0 16px 40px rgba(17,17,17,.12); text-align: center; line-height: 1.5; z-index: 2; }
 
 /* 글이 짧은 페이지(스크롤바 없음)와 긴 페이지 사이를 오갈 때 내용이 옆으로 밀리지 않게 스크롤바 자리를 늘 비워 둬요 */
-html { scrollbar-gutter: stable; }
+/* 페이지 스크롤바는 숨겨요 (스크롤은 그대로 돼요). 그래서 페이지마다 폭이 달라지지도 않아요 */
+html { scrollbar-width: none; overflow-x: hidden; }
+html::-webkit-scrollbar { display: none; }
+
 
 /* 푸터 */
 .pg-foot { padding-bottom: 40px; }
