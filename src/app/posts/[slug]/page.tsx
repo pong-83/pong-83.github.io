@@ -95,10 +95,15 @@ export default async function PostPage({ params }: PostPageProps) {
 
     // 다음에 읽을 글: 이 글보다 먼저 쓴 글부터 3개
     let more: Awaited<ReturnType<typeof listPublishedPostsMemo>> = []
+    // 폰에서 옆으로 밀 때 넘어갈 글: 목록에서 바로 위(이전)와 바로 아래(다음)
+    let prevPost: { slug: string; title: string } | undefined
+    let nextPost: { slug: string; title: string } | undefined
     try {
       const all = await listPublishedPostsMemo()
       const idx = all.findIndex((p) => p.slug === slug)
       more = [...all.slice(idx + 1), ...all.slice(0, Math.max(0, idx))].slice(0, 3)
+      if (idx > 0) prevPost = { slug: all[idx - 1].slug, title: all[idx - 1].title }
+      if (idx >= 0 && idx < all.length - 1) nextPost = { slug: all[idx + 1].slug, title: all[idx + 1].title }
     } catch {
       more = []
     }
@@ -167,6 +172,8 @@ export default async function PostPage({ params }: PostPageProps) {
           sections={sections}
           readMinutes={Math.max(1, Math.ceil(textLength / 500))}
           more={more}
+          prevPost={prevPost}
+          nextPost={nextPost}
         >
           {/* Giscus 댓글 시스템 */}
           {enableComments && (

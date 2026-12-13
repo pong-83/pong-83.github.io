@@ -5,6 +5,8 @@ import Link from 'next/link'
 import type { PostSection } from '@/lib/sections'
 import type { PostListItem } from '@/services/notion/types'
 import { FoldToggles } from './FoldToggles'
+import { MobilePostNav, MobilePostEnd } from './firstscreen/MobilePostNav'
+import './firstscreen/firstscreen.css'
 
 /**
  * 본문 HTML 을 한 번만 그려요.
@@ -27,6 +29,8 @@ interface PostViewProps {
   sections: PostSection[]
   readMinutes: number
   more: PostListItem[]
+  prevPost?: { slug: string; title: string }
+  nextPost?: { slug: string; title: string }
   children?: React.ReactNode
 }
 
@@ -60,6 +64,8 @@ export function PostView({
   sections,
   readMinutes,
   more,
+  prevPost,
+  nextPost,
   children,
 }: PostViewProps) {
   const [pct, setPct] = useState(0)
@@ -150,6 +156,7 @@ export function PostView({
 
   return (
     <>
+      <MobilePostNav prev={prevPost} next={nextPost} />
       <section className="pg-wrap pg-post-head">
         <h1>{title}</h1>
         <div className="pg-meta">
@@ -212,6 +219,7 @@ export function PostView({
               ))}
             </div>
           )}
+          <MobilePostEnd prev={prevPost} next={nextPost} />
         </article>
       </section>
 
