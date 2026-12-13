@@ -100,7 +100,6 @@ export function SiteHeader({ name, slugs }: SiteHeaderProps) {
           <Star size={20} style={{ transform: `rotate(${spins * 60}deg)` }} />
         </button>
         <Link href="/#posts" className="pg-ul">POSTS</Link>
-        <Link href="/#calendar" className="pg-ul">CALENDAR</Link>
         <Link href="/about" className="pg-ul">ABOUT</Link>
       </nav>
       {isHome ? (
