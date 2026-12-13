@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { COLORS_FS } from './engine'
+import { REROLL_EVENT } from '@/config/pong'
 
 type Near = { slug: string; title: string } | undefined
 
@@ -18,11 +19,24 @@ function useFsColor() {
     try {
       ci = Number(sessionStorage.getItem(COLOR_KEY)) || 0
     } catch {}
-    const c = COLORS_FS[ci] || COLORS_FS[0]
     const el = document.documentElement
-    el.style.setProperty('--c1', c.c1)
-    el.style.setProperty('--ink', c.ink)
+    const paint = () => {
+      const c = COLORS_FS[ci] || COLORS_FS[0]
+      el.style.setProperty('--c1', c.c1)
+      el.style.setProperty('--ink', c.ink)
+    }
+    paint()
+    // 글 페이지에서 별을 누르면 다음 색으로
+    const onReroll = () => {
+      ci = (ci + 1) % COLORS_FS.length
+      try {
+        sessionStorage.setItem(COLOR_KEY, String(ci))
+      } catch {}
+      paint()
+    }
+    window.addEventListener(REROLL_EVENT, onReroll)
     return () => {
+      window.removeEventListener(REROLL_EVENT, onReroll)
       el.style.removeProperty('--c1')
       el.style.removeProperty('--ink')
     }
