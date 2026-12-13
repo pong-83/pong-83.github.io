@@ -45,8 +45,11 @@
 
 .fs-reader {
   /* 글 영역(가운데 1440) 오른쪽 끝에 맞춰 붙고, 넓은 화면일수록 커져요 */
-  position: fixed; top: 110px; right: max(80px, calc((100vw - 1440px) / 2 + 80px)); z-index: 30;
-  width: clamp(560px, 46vw, 720px); max-width: calc(100vw - 40px); max-height: calc(100vh - 140px);
+  /* 글 목록 오른쪽 끝에서 56px 띄우고, 글 영역(가운데 1440) 오른쪽 여백까지 써요. 목록과 겹치지 않아요 */
+  --fs-edge: max(80px, calc((100vw - 1440px) / 2 + 80px));
+  position: fixed; top: 110px; z-index: 30;
+  left: calc(var(--fs-edge) + var(--fs-list-w, 610px) + 56px); right: var(--fs-edge);
+  max-height: calc(100vh - 140px);
   overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box;
   scrollbar-width: none;
   background: var(--pg-paper, #fff); border-radius: 24px; padding: 44px 48px 36px;
@@ -148,3 +151,14 @@
 @keyframes pm-slide-l { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
 @keyframes pm-slide-r { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
 
+
+/* 1440보다 좁은 데스크톱: 카드를 열면 목록 폭을 줄여 카드 자리를 만들어요 */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .fs-posts { transition: max-width .6s cubic-bezier(.2, .7, .2, 1); }
+  .fs-root.reading { --fs-list-w: 420px; }
+  .fs-root.reading .fs-posts { max-width: 420px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .fs-root.reading { --fs-list-w: 340px; }
+  .fs-root.reading .fs-posts { max-width: 340px; }
+}
