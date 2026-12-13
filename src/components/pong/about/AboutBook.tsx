@@ -88,7 +88,8 @@ export function AboutBook({ chapters }: { chapters: AboutChapter[] }) {
       <div className={`ab-glow r${hover && side > 0 && i < n - 1 ? ' on' : ''}`} aria-hidden />
       <div ref={page} className={`ab-page ${phase}`} aria-live="polite">
         <div className="ab-label">
-          {num} — {c.title}
+          <b>{num}</b>
+          <span>{c.title}</span>
         </div>
         <div className="ab-text pg-body" dangerouslySetInnerHTML={{ __html: c.html }} />
       </div>

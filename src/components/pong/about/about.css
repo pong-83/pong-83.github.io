@@ -9,8 +9,9 @@
 .ab-page::-webkit-scrollbar { display: none; }
 .ab-page.gn { opacity: 0; transform: translateX(-30px); }
 .ab-page.gp { opacity: 0; transform: translateX(30px); }
-.ab-label { margin-bottom: 22px; font: 12px/1.6 var(--pg-mono, monospace); color: var(--pg-faint); }
-.ab-text { font-size: 26px; line-height: 1.55; letter-spacing: -.01em; user-select: text; }
+.ab-label { display: flex; gap: 10px; margin-bottom: 18px; font: 12px/1.6 var(--pg-mono, monospace); color: var(--pg-faint); }
+.ab-text { font-size: 15px; line-height: 1.75; letter-spacing: -.01em; user-select: text; }
+.ab-label b { font-weight: 400; color: var(--ab-ink); }
 .ab-text > * + * { margin-top: .6em !important; }
 .ab-text p { margin: 0; }
 .ab-text ul, .ab-text ol { margin: 0; padding-left: 1.1em; }
@@ -32,6 +33,6 @@
 @media (max-width: 700px) {
   .ab-book { padding: 0 20px; place-items: start center; min-height: calc(100svh - 120px); }
   .ab-page { max-height: none; overflow: visible; padding: 56px 0 80px; }
-  .ab-text { font-size: 21px; }
+  .ab-text { font-size: 15px; }
   .ab-foot { left: 20px; right: 20px; }
 }
