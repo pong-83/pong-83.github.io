@@ -96,6 +96,14 @@ async function loadBody(slug: string): Promise<CardBody> {
     const art = doc.querySelector('.pg-article')
     if (!art) throw new Error('no article')
     art.querySelectorAll('details.pg-toc-m, script').forEach((n) => n.remove())
+    // 수식은 글 페이지처럼 KaTeX로 그려서 넣어요 (수식이 있을 때만 불러와요)
+    const eqs = art.querySelectorAll<HTMLElement>('.katex-equation[data-latex]')
+    if (eqs.length) {
+      const { default: katex } = await import('katex')
+      eqs.forEach((el) => {
+        el.innerHTML = katex.renderToString(el.dataset.latex || '', { displayMode: true, throwOnError: false, output: 'html', strict: false, trust: false })
+      })
+    }
     const cover = doc.querySelector<HTMLImageElement>('.pg-cover img')?.getAttribute('src') || undefined
     return { slug, html: art.innerHTML, cover }
   } catch {

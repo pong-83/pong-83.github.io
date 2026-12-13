@@ -416,8 +416,19 @@ html { scrollbar-gutter: stable; }
 .pg-body pre .token.keyword, .pg-body pre .token.operator { color: #6b6b6b !important; }
 .pg-body pre .token.string, .pg-body pre .token.number, .pg-body pre .token.boolean { color: color-mix(in srgb, var(--pg-accent) 80%, var(--pg-ink)) !important; }
 .pg-body :not(pre) > code { font-family: var(--pg-mono); font-size: .9em; background: var(--pg-soft); padding: 1px 5px; border-radius: 4px; color: inherit !important; }
-.pg-body table { border-collapse: collapse; font-size: 14px; }
-.pg-body th, .pg-body td { border: 1px solid var(--pg-line) !important; padding: 6px 10px; }
+.pg-body table { border-collapse: separate; border-spacing: 0; font-size: 14px; border: 1px solid var(--pg-line); border-radius: 12px; overflow: hidden; }
+.pg-body th, .pg-body td { border: 0 !important; border-bottom: 1px solid var(--pg-line) !important; border-right: 1px solid var(--pg-line) !important; padding: 8px 12px; text-align: left; }
+.pg-body tr > :last-child { border-right: 0 !important; }
+.pg-body tbody tr:last-child > *, .pg-body table > tr:last-child > * { border-bottom: 0 !important; }
+.pg-body thead th { background: var(--pg-soft); font-weight: 600; }
+/* 표가 넓을 때 감싸는 상자는 옆으로 밀리지만 스크롤바는 안 보여요 */
+.pg-body .overflow-auto, .pg-body .overflow-x-auto { scrollbar-width: none; }
+.pg-body .overflow-auto::-webkit-scrollbar, .pg-body .overflow-x-auto::-webkit-scrollbar { display: none; }
+/* 수식: 테두리 상자 대신 옅은 바탕에 둥근 모서리, 넘치면 안에서만 밀려요 */
+.pg-body .katex-equation { max-width: 100% !important; background: var(--pg-soft) !important; border: 0 !important; border-radius: 12px !important; padding: 20px 18px !important; overflow-x: auto; scrollbar-width: none; color: var(--pg-ink) !important; }
+.pg-body .katex-equation::-webkit-scrollbar { display: none; }
+.pg-body .katex-equation .katex-display { margin: 0 !important; }
+.pg-body .katex { font-size: 1.15em; }
 .pg-body .heading-anchor-link { display: none; }
 
 /* 다음 글, 댓글 */
