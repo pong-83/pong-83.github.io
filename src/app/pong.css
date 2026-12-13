@@ -10,18 +10,18 @@ html[data-palette='tomato'] { --pg-accent: #f2462e; --pg-point: #ffe36e; }
 html[data-palette='violet'] { --pg-accent: #5b3df5; --pg-point: #b6f0d6; }
 
 :root {
-  --pg-bg: #f7f7f5;
+  --pg-bg: #eff2f4;
   --pg-ink: #111111;
   --pg-muted: #4a4a4a;
   --pg-faint: #6b6b6b;
-  --pg-line: #e2e2de;
-  --pg-card: #eeeeeb;
+  --pg-line: #dce1e4;
+  --pg-card: #e8ecee;
   --pg-paper: #ffffff;
   --pg-on-ink: #ffffff;
   --pg-on-accent: #ffffff;
-  --pg-soft: #eaeae6;
+  --pg-soft: #e4e8eb;
   --pg-sub: #5c5c5c;
-  --pg-line2: #d6d6d2;
+  --pg-line2: #d0d6d9;
   --pg-mixbase: #ffffff;
   --pg-photo: var(--pg-accent);
   --pg-tint: color-mix(in srgb, var(--pg-accent) 16%, var(--pg-mixbase));
