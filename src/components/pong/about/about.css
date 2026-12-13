@@ -1,11 +1,12 @@
 /* 어바웃 책: 한 장씩, 큰 글씨 한 문단 */
-.ab-book { --ab-c1: var(--c1, #FFB8D9); --ab-ink: var(--ink, #FF7DB8); position: relative; min-height: calc(100svh - 150px); max-width: 1440px; margin: 0 auto; padding: 0 80px; box-sizing: border-box; display: grid; place-items: center; cursor: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.ab-book { --ab-c1: var(--c1, #FFB8D9); --ab-ink: var(--ink, #FF7DB8); position: relative; min-height: calc(100svh - 150px); max-width: 1440px; margin: 0 auto; padding: 0 80px; box-sizing: border-box; display: grid; place-items: start center; cursor: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 @media (hover: none) { .ab-book { cursor: auto; } }
 .ab-glow { position: fixed; top: 0; bottom: 0; width: 50vw; pointer-events: none; opacity: 0; transition: opacity .3s ease; z-index: 0; }
 .ab-glow.l { left: 0; background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--ab-c1) 22%, transparent)); }
 .ab-glow.r { right: 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ab-c1) 22%, transparent)); }
 .ab-glow.on { opacity: 1; }
-.ab-page { position: relative; z-index: 1; width: min(580px, 100%); max-height: calc(100svh - 230px); overflow-y: auto; scrollbar-width: none; padding: 48px 0; transition: opacity .3s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+/* 장마다 글이 같은 높이에서 시작해요 */
+.ab-page { position: relative; z-index: 1; width: min(580px, 100%); max-height: calc(100svh - 230px); overflow-y: auto; scrollbar-width: none; margin-top: clamp(48px, 18svh, 200px); padding: 0 0 48px; transition: opacity .3s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
 .ab-page::-webkit-scrollbar { display: none; }
 .ab-page.gn { opacity: 0; transform: translateX(-30px); }
 .ab-page.gp { opacity: 0; transform: translateX(30px); }
@@ -32,7 +33,7 @@
 @media (hover: none) { .ab-cur, .ab-glow { display: none; } }
 @media (max-width: 700px) {
   .ab-book { padding: 0 20px; place-items: start center; min-height: calc(100svh - 120px); }
-  .ab-page { max-height: none; overflow: visible; padding: 56px 0 80px; }
+  .ab-page { max-height: none; overflow: visible; margin-top: 56px; padding: 0 0 80px; }
   .ab-text { font-size: 15px; }
   .ab-foot { left: 20px; right: 20px; }
 }
