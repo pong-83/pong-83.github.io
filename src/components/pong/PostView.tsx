@@ -61,7 +61,6 @@ export function PostView({
   tags,
   introHtml,
   sections,
-  more,
   prevPost,
   nextPost,
   children,
@@ -132,7 +131,7 @@ export function PostView({
     }
   }, [])
 
-  const next = nextPost || (more[0] ? { slug: more[0].slug, title: more[0].title } : undefined)
+  const next = nextPost
 
   // 홈 글 카드를 그대로 크게 펼친 모양이에요 (카드와 같은 본문 규칙을 써요)
   return (
@@ -184,8 +183,9 @@ export function PostView({
         </article>
 
         <nav className="pp-nav" aria-label="글 이동">
-          <Link href="/">← 목록</Link>
-          {next && <Link href={`/posts/${next.slug}/`}>다음 글 · {next.title} →</Link>}
+          {prevPost ? <Link href={`/posts/${prevPost.slug}/`} className="pv">← 이전 글 · {prevPost.title}</Link> : <span />}
+          <Link href="/" className="ls">목록</Link>
+          {next ? <Link href={`/posts/${next.slug}/`} className="nx">다음 글 · {next.title} →</Link> : <span />}
         </nav>
 
         {children && <div className="pp-comments">{children}</div>}

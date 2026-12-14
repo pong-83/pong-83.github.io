@@ -86,6 +86,9 @@ export function AboutBook({ chapters }: { chapters: AboutChapter[] }) {
     >
       <div className={`ab-glow l${hover && side < 0 && i > 0 ? ' on' : ''}`} aria-hidden />
       <div className={`ab-glow r${hover && side > 0 && i < n - 1 ? ' on' : ''}`} aria-hidden />
+      {/* 폰: 화면 양옆의 작은 그라데이션 원이 누르는 곳을 알려줘요 */}
+      {i > 0 && <span className="ab-dot l" aria-hidden />}
+      {i < n - 1 && <span className="ab-dot r" aria-hidden />}
       <div ref={page} className={`ab-page ${phase}`} aria-live="polite">
         <div className="ab-label">
           <b>{num}</b>

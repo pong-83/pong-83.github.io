@@ -212,6 +212,7 @@ export function FirstScreen({ posts, heading, sub, bio, links, now, folders, fil
   const cur = open ? posts.find((p) => p.slug === open) : undefined
   const curIdx = cur ? posts.indexOf(cur) : -1
   const next = curIdx >= 0 ? posts[curIdx + 1] : undefined
+  const prev = curIdx > 0 ? posts[curIdx - 1] : undefined
   const shown = body && body.slug === open ? body : null
 
   const style = { '--c1': color.c1, '--ink': color.ink } as CSSProperties
@@ -294,17 +295,26 @@ export function FirstScreen({ posts, heading, sub, bio, links, now, folders, fil
           open && <p className="fs-wait">불러오는 중…</p>
         )}
         <div className="nav">
+          {prev ? (
+            <button type="button" className="pv" onClick={() => openPost(prev.slug)} tabIndex={open ? 0 : -1}>
+              ← 이전 글 · {prev.title}
+            </button>
+          ) : (
+            <span />
+          )}
           {cur ? (
-            <Link href={`/posts/${cur.slug}/`} tabIndex={open ? 0 : -1}>
+            <Link href={`/posts/${cur.slug}/`} className="pg" tabIndex={open ? 0 : -1}>
               글 페이지로 ↗
             </Link>
           ) : (
             <span />
           )}
-          {next && (
-            <button type="button" onClick={() => openPost(next.slug)} tabIndex={open ? 0 : -1}>
+          {next ? (
+            <button type="button" className="nx" onClick={() => openPost(next.slug)} tabIndex={open ? 0 : -1}>
               다음 글 · {next.title} →
             </button>
+          ) : (
+            <span />
           )}
         </div>
       </article>

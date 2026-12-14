@@ -37,3 +37,16 @@
   .ab-text { font-size: 15px; }
   .ab-foot { left: 20px; right: 20px; }
 }
+
+/* 폰: 아래 안내 줄 대신 양옆 그라데이션 원 */
+.ab-dot { display: none; }
+@media (hover: none) {
+  .ab-foot { display: none; }
+  .ab-dot { display: block; position: fixed; top: 50%; z-index: 3; width: 120px; height: 120px; margin-top: -60px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--ab-c1) 28%, transparent) 0, color-mix(in srgb, var(--ab-c1) 10%, transparent) 50%, transparent 70%);
+    animation: ab-breathe 2.4s ease-in-out infinite; }
+  .ab-dot.l { left: -60px; }
+  .ab-dot.r { right: -60px; animation-delay: 1.2s; }
+}
+@keyframes ab-breathe { 0%, 100% { transform: scale(.9); opacity: .5; } 50% { transform: scale(1.05); opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .ab-dot { animation: none; } }
