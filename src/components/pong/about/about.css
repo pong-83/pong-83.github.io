@@ -42,11 +42,11 @@
 .ab-dot { display: none; }
 @media (hover: none) {
   .ab-foot { display: none; }
-  .ab-dot { display: block; position: fixed; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, color-mix(in srgb, var(--ab-c1) 45%, transparent) 0, color-mix(in srgb, var(--ab-c1) 18%, transparent) 45%, transparent 72%);
+  .ab-dot { display: block; position: fixed; top: 50%; z-index: 3; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--ab-c1) 55%, transparent) 0, color-mix(in srgb, var(--ab-c1) 25%, transparent) 50%, transparent 72%);
     animation: ab-breathe 2.4s ease-in-out infinite; }
-  .ab-dot.l { left: -22px; }
-  .ab-dot.r { right: -22px; animation-delay: 1.2s; }
+  .ab-dot.l { left: 8px; }
+  .ab-dot.r { right: 8px; animation-delay: 1.2s; }
 }
 @keyframes ab-breathe { 0%, 100% { transform: scale(.9); opacity: .5; } 50% { transform: scale(1.05); opacity: .85; } }
 @media (prefers-reduced-motion: reduce) { .ab-dot { animation: none; } }
